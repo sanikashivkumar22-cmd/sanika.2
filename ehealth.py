@@ -1,28 +1,15 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Tue Mar 24 15:43:13 2026
-
-@author: AIEMS
-"""
-
 import json
 import os
 
 FILE_NAME = "patients.json"
-
-# Load data
 def load_data():
     if not os.path.exists(FILE_NAME):
         return []
     with open(FILE_NAME, "r") as file:
         return json.load(file)
-
-# Save data
 def save_data(data):
     with open(FILE_NAME, "w") as file:
         json.dump(data, file, indent=4)
-
-# Add patient
 def add_patient():
     data = load_data()
     patient = {
@@ -36,8 +23,6 @@ def add_patient():
     data.append(patient)
     save_data(data)
     print("Patient added successfully!\n")
-
-# View all patients
 def view_patients():
     data = load_data()
     if not data:
@@ -46,8 +31,6 @@ def view_patients():
     for p in data:
         print(p)
     print()
-
-# Search patient
 def search_patient():
     pid = input("Enter Patient ID: ")
     data = load_data()
@@ -56,8 +39,6 @@ def search_patient():
             print(p)
             return
     print("Patient not found.\n")
-
-# Update patient
 def update_patient():
     pid = input("Enter Patient ID to update: ")
     data = load_data()
@@ -70,16 +51,12 @@ def update_patient():
             print("Updated successfully!\n")
             return
     print("Patient not found.\n")
-
-# Delete patient
 def delete_patient():
     pid = input("Enter Patient ID to delete: ")
     data = load_data()
     new_data = [p for p in data if p["id"] != pid]
     save_data(new_data)
     print("Deleted successfully!\n")
-
-# Menu
 def menu():
     while True:
         print("==== E-Health System ====")
